@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семейный Завод Металлоизделий | Фурнитура и Металлообработка</title>
+    <style>
+        /* --- Базовые настройки и Переменные --- */
+        :root {
+            --primary-color: #2c3e50; /* Темно-синий (Инженерный) */
+            --accent-color: #e67e22; /* Оранжевый (Металл/Тепло) */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #f9f9f9;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        /* --- Типографика --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* --- Кнопки --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid var(--accent-color);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        /* --- Хедер (Навигация) --- */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Hero Секция (Первый экран) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('https://images.unsplash.com/photo-1565193566173-7a64b27876e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding-top: 70px; /* Компенсация хедера */
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        /* --- О компании --- */
+        .about {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+        }
+
+        .features-list {
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .features-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .features-list li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* --- Услуги (Металлообработка) --- */
+        .services {
+            padding: 80px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 30px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* --- Продукция --- */
+        .products {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .products h2 {
+            color: #fff;
+        }
+
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .product-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .product-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .product-item h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .product-item ul {
+            list-style: disc;
+            padding-left: 20px;
+        }
+
+        /* --- CTA (Призыв к действию) --- */
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+            background: #fff;
+        }
+
+        .form-box {
+            max-width: 600px;
+            margin: 40px auto 0;
+            padding: 40px;
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- Футер --- */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- Адаптивность (Mobile) --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none; /* Упрощение для демо: скрываем меню на моб */
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Сталь<span>Семья</span></div>
+                <ul class="nav-links">
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#products">Продукция</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Первый экран (Hero) -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Производство фурнитуры и металлообработка полного цикла</h1>
+            <p>Мы — реальный завод, а не посредники. Изготовим партию дверных ручек, шпингалетов или выполним сложную лазерную резку по вашим чертежам. Качество, проверенное семьей.</p>
+            <a href="#contact" class="btn">Рассчитать стоимость заказа</a>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Честный подход семейного бизнеса</h2>
+            <div class="about-grid">
+                <div class="about-img">
+                    <!-- Плейсхолдер для изображения цеха -->
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Наш цех" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+                </div>
+                <div class="about-text">
+                    <p>Мы — частная производственная фирма, где традиции качества передаются внутри семьи. В отличие от огромных корпораций, мы гибки в общении, у нас нет бюрократии, и мы лично отвечаем за каждую отгруженную деталь.</p>
+                    <p>Наш цех оснащен современным парком станков, что позволяет нам брать в работу проекты любой сложности: от типовой фурнитуры до уникальных деталей по спецзаказу.</p>
+                    <ul class="features-list">
+                        <li>Собственный станочный парк (без наценок посредников).</li>
+                        <li>Контроль качества на каждом этапе лично руководством.</li>
+                        <li>Полный цикл: от чертежа или образца до готовой партии.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги металлообработки -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Услуги цеха металлообработки</h2>
+            <div class="services-grid">
+                <!-- Услуга 1 -->
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Лазерная резка металла</h3>
+                    <p>Высокоточный раскрой листового металла любой сложности. Идеальная кромка, минимальный отход материала, работа с черной и нержавеющей сталью.</p>
+                </div>
+                <!-- Услуга 2 -->
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Обработка труб</h3>
+                    <p>Профессиональный труборез и трубогиб. Гнем и режем трубы под любым углом для каркасов мебели, перил и строительных конструкций.</p>
+                </div>
+                <!-- Услуга 3 -->
+                <div class="service-card">
+                    <div class="service-icon">🔨</div>
+                    <h3>Штамповка и Пресс</h3>
+                    <p>Серийное производство деталей методом холодной штамповки. Быстро и экономично для больших партий однотипных изделий.</p>
+                </div>
+                <!-- Услуга 4 -->
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Токарно-фрезерные работы</h3>
+                    <p>Изготовление валов, втулок, фланцев и нестандартных метизов на станках с ЧПУ. Высокий класс точности.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Готовая продукция -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Наша продукция: Дверная фурнитура</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: #ddd;">Надежность, проверенная временем. Поставляем оптом в строительные магазины и на производства дверей.</p>
+            
+            <div class="products-container">
+                <div class="product-item">
+                    <h3>Дверные ручки и скобы</h3>
+                    <ul>
+                        <li>Прочная сталь, устойчивая к коррозии.</li>
+                        <li>Эргономичный дизайн и качественная обработка швов.</li>
+                        <li>Покраска в любой цвет по каталогу RAL.</li>
+                        <li>Срок службы — десятилетия.</li>
+                    </ul>
+                </div>
+                
+                <div class="product-item">
+                    <h3>Шпингалеты, засовы и завертки</h3>
+                    <ul>
+                        <li>Усиленная конструкция для гаражных и складских ворот.</li>
+                        <li>Плавный ход механизма без заеданий.</li>
+                        <li>Точная геометрия благодаря лазерной резке деталей.</li>
+                        <li>Цена напрямую от производителя.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию (Контакты) -->
+    <section id="contact" class="cta">
+        <div class="container">
+            <h2>Готовы обсудить ваш заказ?</h2>
+            <p>Свяжитесь с нами напрямую, без менеджеров-посредников. Мы подскажем, как лучше и дешевле реализовать вашу задачу.</p>
+            
+            <div class="form-box">
+                <h3 style="margin-bottom: 20px;">Оставить заявку на расчет</h3>
+                <p>Позвоните нам: <strong>+7 (999) 123-45-67</strong></p>
+                <p>Или напишите на почту: <strong>zakaz@family-zavod.ru</strong></p>
+                <br>
+                <a href="mailto:zakaz@family-zavod.ru" class="btn">Отправить чертеж на почту</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Частная производственная фирма «СтальСемья». Все права защищены.</p>
+            <p>Адрес производства: г. Энск, Промзона, стр. 5</p>
+        </div>
+    </footer>
+
+</body>
+</html>
